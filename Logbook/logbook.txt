@@ -1,0 +1,39 @@
+加速
+
+source /etc/network_turbo
+
+训练：
+
+python train.py --data_path /root/light_mamba_0613-main/data/depth/SyntheticColon_I --model_name endo_all_test_pose --png --split endo --dataset endo --height 480 --width 480 --num_epochs 30 --batch_size 12 --lr 0.0001 5e-6 31 0.0001 1e-5 31 --model lite-mono --use_nit 2>&1 | tee -a debug_train.txt
+
+测试单张 
+
+python test_simple.py --load_weights_folder /home/light_mamba_0613/checkpoints/endo_all_test_pose/models/weights_29 --image_path /home/light_mamba_0613/img/FrameBuffer_0000.png
+
+
+然后生成 gt_depths：
+
+python export_gt_depth.py \
+  --data_path /root/light_mamba_0613-main/data/depth/SyntheticColon_III \
+  --split endo
+
+评估所有 
+python evaluate_depth.py \
+  --load_weights_folder /root/light_mamba_0613-main/out/endo_all_test_pose/models/weights_29 \
+  --data_path /root/light_mamba_0613-main/data/depth/SyntheticColon_III \
+  --model lite-mono \
+  --eval_split endo \
+  --dataset endo \
+  --png
+
+  查看
+
+  cd /root/light_mamba_0613-main/out/endo_all_test_pose/val
+
+mkdir -p tb_one
+rm -f tb_one/*
+
+ln -s "$(pwd)/events.out.tfevents.1766930422.autodl-container-7770449125-b0809e95" tb_one/
+
+tensorboard --logdir "$(pwd)/tb_one" --port 6006 --host 0.0.0.0 --load_fast=false
+

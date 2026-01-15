@@ -1,0 +1,359 @@
+/root/miniconda3/envs/dinomamba/lib/python3.10/site-packages/torchvision/io/image.py:13: UserWarning: Failed to load image Python extension: '/root/miniconda3/envs/dinomamba/lib/python3.10/site-packages/torchvision/image.so: undefined symbol: _ZN3c1017RegisterOperatorsD1Ev'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/root/miniconda3/envs/dinomamba/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+Parsed model type: lite-mono
+Training model named:
+   endo_all_test_pose
+Models and tensorboard events files are saved to:
+   /root/light_mamba_0613-main/out
+Training is using:
+   cuda
+Using split:
+   endo
+There are 14388 training items and 3597 validation items
+
+Training
+/root/miniconda3/envs/dinomamba/lib/python3.10/site-packages/torch/nn/modules/conv.py:456: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return F.conv2d(input, weight, bias, self.stride,
+/root/miniconda3/envs/dinomamba/lib/python3.10/site-packages/torch/autograd/graph.py:744: UserWarning: Plan failed with a cudnnException: CUDNN_BACKEND_EXECUTION_PLAN_DESCRIPTOR: cudnnFinalize Descriptor Failed cudnn_status: CUDNN_STATUS_NOT_SUPPORTED (Triggered internally at ../aten/src/ATen/native/cudnn/Conv_v8.cpp:919.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+
+[DEBUG] step = 0
+  oob_ratio scale=0 frame=-1: 0.012
+  oob_ratio scale=0 frame=1: 0.001
+  oob_ratio scale=1 frame=-1: 0.012
+  oob_ratio scale=1 frame=1: 0.001
+  oob_ratio scale=2 frame=-1: 0.012
+  oob_ratio scale=2 frame=1: 0.001
+  depth scale=0: min=0.1972 mean=0.2003 max=0.2038
+  depth scale=1: min=0.1639 mean=0.2034 max=0.2512
+  depth scale=2: min=0.1408 mean=0.1977 max=0.4017
+  pose|t| frame=-1: 0.0010
+  pose|t| frame=1: 0.0010
+  NIT frame=-1 scale=0: shift(mean=-0.0570, std=0.0012, min=-0.0635, max=-0.0522) | scale_raw(mean=0.6875, std=0.0003) | scale_clamp(mean=0.6875, std=0.0003, min=0.6858, max=0.6893)
+  NIT frame=-1 scale=1: shift(mean=-0.0402, std=0.0015, min=-0.0471, max=-0.0330) | scale_raw(mean=0.7151, std=0.0008) | scale_clamp(mean=0.7151, std=0.0008, min=0.7115, max=0.7189)
+  NIT frame=-1 scale=2: shift(mean=-0.0172, std=0.0077, min=-0.0449, max=0.0235) | scale_raw(mean=0.6758, std=0.0039) | scale_clamp(mean=0.6758, std=0.0039, min=0.6577, max=0.6956)
+  NIT frame=1 scale=0: shift(mean=-0.0570, std=0.0012, min=-0.0638, max=-0.0525) | scale_raw(mean=0.6875, std=0.0003) | scale_clamp(mean=0.6875, std=0.0003, min=0.6850, max=0.6892)
+  NIT frame=1 scale=1: shift(mean=-0.0402, std=0.0015, min=-0.0470, max=-0.0310) | scale_raw(mean=0.7151, std=0.0009) | scale_clamp(mean=0.7151, std=0.0009, min=0.7113, max=0.7203)
+  NIT frame=1 scale=2: shift(mean=-0.0172, std=0.0078, min=-0.0493, max=0.0493) | scale_raw(mean=0.6757, std=0.0037) | scale_clamp(mean=0.6757, std=0.0037, min=0.6593, max=0.6929)
+epoch   0 | lr 0.000100 |lr_p 0.000100 | batch      0 | examples/s:   3.1 | loss: 0.02764 | time elapsed: 00h00m09s | time left: 00h00m00s
+
+[DEBUG] step = 0
+  oob_ratio scale=0 frame=-1: 0.020
+  oob_ratio scale=0 frame=1: 0.006
+  oob_ratio scale=1 frame=-1: 0.020
+  oob_ratio scale=1 frame=1: 0.006
+  oob_ratio scale=2 frame=-1: 0.023
+  oob_ratio scale=2 frame=1: 0.006
+  depth scale=0: min=0.1995 mean=0.2000 max=0.2006
+  depth scale=1: min=0.1945 mean=0.2012 max=0.2121
+  depth scale=2: min=0.1598 mean=0.1762 max=0.2162
+  pose|t| frame=-1: 0.0020
+  pose|t| frame=1: 0.0020
+  NIT frame=-1 scale=0: shift(mean=-0.0560, std=0.0009, min=-0.0589, max=-0.0547) | scale_raw(mean=0.6877, std=0.0001) | scale_clamp(mean=0.6877, std=0.0001, min=0.6873, max=0.6882)
+  NIT frame=-1 scale=1: shift(mean=-0.0369, std=0.0007, min=-0.0385, max=-0.0344) | scale_raw(mean=0.7158, std=0.0002) | scale_clamp(mean=0.7158, std=0.0002, min=0.7150, max=0.7169)
+  NIT frame=-1 scale=2: shift(mean=0.0047, std=0.0087, min=-0.0047, max=0.0287) | scale_raw(mean=0.6831, std=0.0017) | scale_clamp(mean=0.6831, std=0.0017, min=0.6799, max=0.6885)
+  NIT frame=1 scale=0: shift(mean=-0.0559, std=0.0009, min=-0.0590, max=-0.0546) | scale_raw(mean=0.6877, std=0.0001) | scale_clamp(mean=0.6877, std=0.0001, min=0.6874, max=0.6882)
+  NIT frame=1 scale=1: shift(mean=-0.0369, std=0.0007, min=-0.0383, max=-0.0345) | scale_raw(mean=0.7158, std=0.0002) | scale_clamp(mean=0.7158, std=0.0002, min=0.7150, max=0.7170)
+  NIT frame=1 scale=2: shift(mean=0.0046, std=0.0086, min=-0.0050, max=0.0294) | scale_raw(mean=0.6830, std=0.0017) | scale_clamp(mean=0.6830, std=0.0017, min=0.6797, max=0.6885)
+
+[DEBUG] step = 5
+  oob_ratio scale=0 frame=-1: 0.038
+  oob_ratio scale=0 frame=1: 0.036
+  oob_ratio scale=1 frame=-1: 0.040
+  oob_ratio scale=1 frame=1: 0.037
+  oob_ratio scale=2 frame=-1: 0.053
+  oob_ratio scale=2 frame=1: 0.051
+  depth scale=0: min=0.1960 mean=0.1994 max=0.2024
+  depth scale=1: min=0.1463 mean=0.1891 max=0.2185
+  depth scale=2: min=0.1044 mean=0.1421 max=0.2452
+  pose|t| frame=-1: 0.0051
+  pose|t| frame=1: 0.0051
+  NIT frame=-1 scale=0: shift(mean=-0.0644, std=0.0013, min=-0.0705, max=-0.0613) | scale_raw(mean=0.6885, std=0.0003) | scale_clamp(mean=0.6885, std=0.0003, min=0.6867, max=0.6898)
+  NIT frame=-1 scale=1: shift(mean=0.0436, std=0.0048, min=0.0343, max=0.0640) | scale_raw(mean=0.7253, std=0.0012) | scale_clamp(mean=0.7253, std=0.0012, min=0.7221, max=0.7311)
+  NIT frame=-1 scale=2: shift(mean=0.0169, std=0.0064, min=-0.0030, max=0.0482) | scale_raw(mean=0.7845, std=0.0076) | scale_clamp(mean=0.7845, std=0.0076, min=0.7696, max=0.8154)
+  NIT frame=1 scale=0: shift(mean=-0.0643, std=0.0015, min=-0.0754, max=-0.0610) | scale_raw(mean=0.6885, std=0.0003) | scale_clamp(mean=0.6885, std=0.0003, min=0.6862, max=0.6898)
+  NIT frame=1 scale=1: shift(mean=0.0428, std=0.0052, min=0.0313, max=0.0807) | scale_raw(mean=0.7252, std=0.0013) | scale_clamp(mean=0.7252, std=0.0013, min=0.7223, max=0.7362)
+  NIT frame=1 scale=2: shift(mean=0.0167, std=0.0069, min=-0.0067, max=0.0799) | scale_raw(mean=0.7833, std=0.0084) | scale_clamp(mean=0.7833, std=0.0084, min=0.7669, max=0.8395)
+
+[DEBUG] step = 10
+  oob_ratio scale=0 frame=-1: 0.026
+  oob_ratio scale=0 frame=1: 0.042
+  oob_ratio scale=1 frame=-1: 0.027
+  oob_ratio scale=1 frame=1: 0.044
+  oob_ratio scale=2 frame=-1: 0.031
+  oob_ratio scale=2 frame=1: 0.057
+  depth scale=0: min=0.1955 mean=0.1990 max=0.2012
+  depth scale=1: min=0.1549 mean=0.1907 max=0.2421
+  depth scale=2: min=0.1025 mean=0.2094 max=0.5371
+  pose|t| frame=-1: 0.0047
+  pose|t| frame=1: 0.0047
+  NIT frame=-1 scale=0: shift(mean=-0.0514, std=0.0010, min=-0.0566, max=-0.0489) | scale_raw(mean=0.6889, std=0.0004) | scale_clamp(mean=0.6889, std=0.0004, min=0.6871, max=0.6902)
+  NIT frame=-1 scale=1: shift(mean=0.1621, std=0.0149, min=0.1429, max=0.2277) | scale_raw(mean=0.7669, std=0.0052) | scale_clamp(mean=0.7669, std=0.0052, min=0.7599, max=0.7895)
+  NIT frame=-1 scale=2: shift(mean=-0.0081, std=0.0092, min=-0.0492, max=0.0327) | scale_raw(mean=0.9227, std=0.0182) | scale_clamp(mean=0.9227, std=0.0182, min=0.8970, max=0.9989)
+  NIT frame=1 scale=0: shift(mean=-0.0514, std=0.0009, min=-0.0565, max=-0.0488) | scale_raw(mean=0.6889, std=0.0003) | scale_clamp(mean=0.6889, std=0.0003, min=0.6871, max=0.6901)
+  NIT frame=1 scale=1: shift(mean=0.1626, std=0.0146, min=0.1424, max=0.2265) | scale_raw(mean=0.7670, std=0.0051) | scale_clamp(mean=0.7670, std=0.0051, min=0.7595, max=0.7893)
+  NIT frame=1 scale=2: shift(mean=-0.0081, std=0.0086, min=-0.0479, max=0.0281) | scale_raw(mean=0.9235, std=0.0180) | scale_clamp(mean=0.9235, std=0.0180, min=0.8983, max=0.9951)
+
+[DEBUG] step = 15
+  oob_ratio scale=0 frame=-1: 0.007
+  oob_ratio scale=0 frame=1: 0.044
+  oob_ratio scale=1 frame=-1: 0.008
+  oob_ratio scale=1 frame=1: 0.046
+  oob_ratio scale=2 frame=-1: 0.009
+  oob_ratio scale=2 frame=1: 0.053
+  depth scale=0: min=0.1952 mean=0.1987 max=0.2017
+  depth scale=1: min=0.1627 mean=0.1943 max=0.2486
+  depth scale=2: min=0.1020 mean=0.2870 max=1.4066
+  pose|t| frame=-1: 0.0040
+  pose|t| frame=1: 0.0040
+  NIT frame=-1 scale=0: shift(mean=-0.0259, std=0.0021, min=-0.0290, max=-0.0187) | scale_raw(mean=0.6871, std=0.0007) | scale_clamp(mean=0.6871, std=0.0007, min=0.6844, max=0.6884)
+  NIT frame=-1 scale=1: shift(mean=0.0628, std=0.0145, min=0.0427, max=0.1167) | scale_raw(mean=0.7719, std=0.0105) | scale_clamp(mean=0.7719, std=0.0105, min=0.7570, max=0.8097)
+  NIT frame=-1 scale=2: shift(mean=0.0218, std=0.0146, min=-0.0134, max=0.0684) | scale_raw(mean=0.9255, std=0.0418) | scale_clamp(mean=0.9255, std=0.0418, min=0.8649, max=1.0717)
+  NIT frame=1 scale=0: shift(mean=-0.0259, std=0.0020, min=-0.0290, max=-0.0187) | scale_raw(mean=0.6871, std=0.0007) | scale_clamp(mean=0.6871, std=0.0007, min=0.6843, max=0.6884)
+  NIT frame=1 scale=1: shift(mean=0.0627, std=0.0145, min=0.0427, max=0.1166) | scale_raw(mean=0.7718, std=0.0105) | scale_clamp(mean=0.7718, std=0.0105, min=0.7568, max=0.8096)
+  NIT frame=1 scale=2: shift(mean=0.0218, std=0.0151, min=-0.0140, max=0.0725) | scale_raw(mean=0.9254, std=0.0414) | scale_clamp(mean=0.9254, std=0.0414, min=0.8661, max=1.0677)
+
+[DEBUG] step = 20
+  oob_ratio scale=0 frame=-1: 0.002
+  oob_ratio scale=0 frame=1: 0.065
+  oob_ratio scale=1 frame=-1: 0.002
+  oob_ratio scale=1 frame=1: 0.069
+  oob_ratio scale=2 frame=-1: 0.002
+  oob_ratio scale=2 frame=1: 0.077
+  depth scale=0: min=0.1937 mean=0.1984 max=0.2012
+  depth scale=1: min=0.1499 mean=0.1986 max=0.2941
+  depth scale=2: min=0.1020 mean=0.2865 max=1.1654
+  pose|t| frame=-1: 0.0052
+  pose|t| frame=1: 0.0052
+  NIT frame=-1 scale=0: shift(mean=0.0149, std=0.0027, min=0.0095, max=0.0266) | scale_raw(mean=0.6849, std=0.0004) | scale_clamp(mean=0.6849, std=0.0004, min=0.6830, max=0.6859)
+  NIT frame=-1 scale=1: shift(mean=0.0912, std=0.0076, min=0.0767, max=0.1271) | scale_raw(mean=0.8328, std=0.0075) | scale_clamp(mean=0.8328, std=0.0075, min=0.8179, max=0.8680)
+  NIT frame=-1 scale=2: shift(mean=-0.0067, std=0.0043, min=-0.0208, max=0.0167) | scale_raw(mean=0.9841, std=0.0133) | scale_clamp(mean=0.9841, std=0.0133, min=0.9495, max=1.0325)
+  NIT frame=1 scale=0: shift(mean=0.0148, std=0.0027, min=0.0092, max=0.0271) | scale_raw(mean=0.6849, std=0.0004) | scale_clamp(mean=0.6849, std=0.0004, min=0.6828, max=0.6858)
+  NIT frame=1 scale=1: shift(mean=0.0911, std=0.0076, min=0.0769, max=0.1293) | scale_raw(mean=0.8327, std=0.0076) | scale_clamp(mean=0.8327, std=0.0076, min=0.8172, max=0.8693)
+  NIT frame=1 scale=2: shift(mean=-0.0067, std=0.0039, min=-0.0203, max=0.0113) | scale_raw(mean=0.9838, std=0.0139) | scale_clamp(mean=0.9838, std=0.0139, min=0.9459, max=1.0361)
+
+[DEBUG] step = 25
+  oob_ratio scale=0 frame=-1: 0.000
+  oob_ratio scale=0 frame=1: 0.080
+  oob_ratio scale=1 frame=-1: 0.000
+  oob_ratio scale=1 frame=1: 0.088
+  oob_ratio scale=2 frame=-1: 0.000
+  oob_ratio scale=2 frame=1: 0.084
+  depth scale=0: min=0.1925 mean=0.1981 max=0.2037
+  depth scale=1: min=0.1371 mean=0.1976 max=0.3464
+  depth scale=2: min=0.1085 mean=0.2464 max=0.6818
+  pose|t| frame=-1: 0.0050
+  pose|t| frame=1: 0.0050
+  NIT frame=-1 scale=0: shift(mean=0.0753, std=0.0053, min=0.0678, max=0.0938) | scale_raw(mean=0.6835, std=0.0004) | scale_clamp(mean=0.6835, std=0.0004, min=0.6820, max=0.6842)
+  NIT frame=-1 scale=1: shift(mean=0.0392, std=0.0058, min=0.0299, max=0.0644) | scale_raw(mean=0.9039, std=0.0117) | scale_clamp(mean=0.9039, std=0.0117, min=0.8872, max=0.9468)
+  NIT frame=-1 scale=2: shift(mean=0.0052, std=0.0040, min=-0.0060, max=0.0251) | scale_raw(mean=0.9795, std=0.0077) | scale_clamp(mean=0.9795, std=0.0077, min=0.9586, max=1.0015)
+  NIT frame=1 scale=0: shift(mean=0.0755, std=0.0050, min=0.0677, max=0.0934) | scale_raw(mean=0.6835, std=0.0003) | scale_clamp(mean=0.6835, std=0.0003, min=0.6821, max=0.6843)
+  NIT frame=1 scale=1: shift(mean=0.0393, std=0.0057, min=0.0306, max=0.0640) | scale_raw(mean=0.9044, std=0.0110) | scale_clamp(mean=0.9044, std=0.0110, min=0.8872, max=0.9453)
+  NIT frame=1 scale=2: shift(mean=0.0052, std=0.0040, min=-0.0067, max=0.0248) | scale_raw(mean=0.9800, std=0.0076) | scale_clamp(mean=0.9800, std=0.0076, min=0.9569, max=0.9987)
+
+[DEBUG] step = 30
+  oob_ratio scale=0 frame=-1: 0.000
+  oob_ratio scale=0 frame=1: 0.121
+  oob_ratio scale=1 frame=-1: 0.000
+  oob_ratio scale=1 frame=1: 0.140
+  oob_ratio scale=2 frame=-1: 0.000
+  oob_ratio scale=2 frame=1: 0.141
+  depth scale=0: min=0.1911 mean=0.1979 max=0.2060
+  depth scale=1: min=0.1202 mean=0.2078 max=0.4390
+  depth scale=2: min=0.1080 mean=0.2214 max=0.5297
+  pose|t| frame=-1: 0.0075
+  pose|t| frame=1: 0.0074
+  NIT frame=-1 scale=0: shift(mean=0.1802, std=0.0095, min=0.1645, max=0.2089) | scale_raw(mean=0.6924, std=0.0002) | scale_clamp(mean=0.6924, std=0.0002, min=0.6919, max=0.6933)
+  NIT frame=-1 scale=1: shift(mean=-0.0061, std=0.0048, min=-0.0193, max=0.0115) | scale_raw(mean=1.0284, std=0.0194) | scale_clamp(mean=1.0284, std=0.0194, min=0.9979, max=1.0896)
+  NIT frame=-1 scale=2: shift(mean=0.0135, std=0.0048, min=-0.0052, max=0.0320) | scale_raw(mean=0.9977, std=0.0084) | scale_clamp(mean=0.9977, std=0.0084, min=0.9757, max=1.0195)
+  NIT frame=1 scale=0: shift(mean=0.1793, std=0.0099, min=0.1633, max=0.2124) | scale_raw(mean=0.6924, std=0.0002) | scale_clamp(mean=0.6924, std=0.0002, min=0.6918, max=0.6933)
+  NIT frame=1 scale=1: shift(mean=-0.0061, std=0.0052, min=-0.0203, max=0.0098) | scale_raw(mean=1.0267, std=0.0202) | scale_clamp(mean=1.0267, std=0.0202, min=0.9950, max=1.0980)
+  NIT frame=1 scale=2: shift(mean=0.0136, std=0.0051, min=-0.0061, max=0.0318) | scale_raw(mean=0.9965, std=0.0080) | scale_clamp(mean=0.9965, std=0.0080, min=0.9764, max=1.0196)
+
+[DEBUG] step = 35
+  oob_ratio scale=0 frame=-1: 0.000
+  oob_ratio scale=0 frame=1: 0.146
+  oob_ratio scale=1 frame=-1: 0.000
+  oob_ratio scale=1 frame=1: 0.174
+  oob_ratio scale=2 frame=-1: 0.000
+  oob_ratio scale=2 frame=1: 0.181
+  depth scale=0: min=0.1852 mean=0.1967 max=0.2116
+  depth scale=1: min=0.1154 mean=0.2154 max=0.5293
+  depth scale=2: min=0.1080 mean=0.1978 max=0.5041
+  pose|t| frame=-1: 0.0088
+  pose|t| frame=1: 0.0088
+  NIT frame=-1 scale=0: shift(mean=0.1597, std=0.0042, min=0.1520, max=0.1747) | scale_raw(mean=0.7141, std=0.0007) | scale_clamp(mean=0.7141, std=0.0007, min=0.7127, max=0.7166)
+  NIT frame=-1 scale=1: shift(mean=0.0082, std=0.0025, min=0.0032, max=0.0186) | scale_raw(mean=0.9826, std=0.0081) | scale_clamp(mean=0.9826, std=0.0081, min=0.9679, max=1.0115)
+  NIT frame=-1 scale=2: shift(mean=0.0297, std=0.0027, min=0.0191, max=0.0429) | scale_raw(mean=0.9574, std=0.0050) | scale_clamp(mean=0.9574, std=0.0050, min=0.9401, max=0.9688)
+  NIT frame=1 scale=0: shift(mean=0.1593, std=0.0047, min=0.1524, max=0.1791) | scale_raw(mean=0.7140, std=0.0008) | scale_clamp(mean=0.7140, std=0.0008, min=0.7128, max=0.7174)
+  NIT frame=1 scale=1: shift(mean=0.0082, std=0.0026, min=0.0026, max=0.0204) | scale_raw(mean=0.9820, std=0.0088) | scale_clamp(mean=0.9820, std=0.0088, min=0.9689, max=1.0210)
+  NIT frame=1 scale=2: shift(mean=0.0297, std=0.0027, min=0.0216, max=0.0437) | scale_raw(mean=0.9570, std=0.0050) | scale_clamp(mean=0.9570, std=0.0050, min=0.9400, max=0.9707)
+
+[DEBUG] step = 40
+  oob_ratio scale=0 frame=-1: 0.000
+  oob_ratio scale=0 frame=1: 0.126
+  oob_ratio scale=1 frame=-1: 0.000
+  oob_ratio scale=1 frame=1: 0.135
+  oob_ratio scale=2 frame=-1: 0.000
+  oob_ratio scale=2 frame=1: 0.130
+  depth scale=0: min=0.1753 mean=0.1987 max=0.2216
+  depth scale=1: min=0.1122 mean=0.2484 max=0.6406
+  depth scale=2: min=0.1139 mean=0.2477 max=0.5426
+  pose|t| frame=-1: 0.0075
+  pose|t| frame=1: 0.0075
+  NIT frame=-1 scale=0: shift(mean=0.1078, std=0.0061, min=0.0999, max=0.1262) | scale_raw(mean=0.7318, std=0.0019) | scale_clamp(mean=0.7318, std=0.0019, min=0.7292, max=0.7381)
+  NIT frame=-1 scale=1: shift(mean=0.0252, std=0.0041, min=0.0185, max=0.0404) | scale_raw(mean=0.9499, std=0.0136) | scale_clamp(mean=0.9499, std=0.0136, min=0.9324, max=0.9928)
+  NIT frame=-1 scale=2: shift(mean=-0.0008, std=0.0030, min=-0.0115, max=0.0157) | scale_raw(mean=1.0171, std=0.0160) | scale_clamp(mean=1.0171, std=0.0160, min=0.9921, max=1.0646)
+  NIT frame=1 scale=0: shift(mean=0.1076, std=0.0062, min=0.0994, max=0.1281) | scale_raw(mean=0.7317, std=0.0020) | scale_clamp(mean=0.7317, std=0.0020, min=0.7290, max=0.7387)
+  NIT frame=1 scale=1: shift(mean=0.0251, std=0.0042, min=0.0181, max=0.0443) | scale_raw(mean=0.9495, std=0.0137) | scale_clamp(mean=0.9495, std=0.0137, min=0.9319, max=0.9964)
+  NIT frame=1 scale=2: shift(mean=-0.0007, std=0.0030, min=-0.0128, max=0.0202) | scale_raw(mean=1.0164, std=0.0161) | scale_clamp(mean=1.0164, std=0.0161, min=0.9914, max=1.0695)
+
+[DEBUG] step = 45
+  oob_ratio scale=0 frame=-1: 0.000
+  oob_ratio scale=0 frame=1: 0.123
+  oob_ratio scale=1 frame=-1: 0.000
+  oob_ratio scale=1 frame=1: 0.129
+  oob_ratio scale=2 frame=-1: 0.000
+  oob_ratio scale=2 frame=1: 0.120
+  depth scale=0: min=0.1647 mean=0.1966 max=0.2298
+  depth scale=1: min=0.1172 mean=0.2294 max=0.4826
+  depth scale=2: min=0.1185 mean=0.2206 max=0.5269
+  pose|t| frame=-1: 0.0073
+  pose|t| frame=1: 0.0073
+  NIT frame=-1 scale=0: shift(mean=0.0896, std=0.0061, min=0.0780, max=0.1066) | scale_raw(mean=0.7589, std=0.0037) | scale_clamp(mean=0.7589, std=0.0037, min=0.7520, max=0.7694)
+  NIT frame=-1 scale=1: shift(mean=0.0255, std=0.0050, min=0.0159, max=0.0412) | scale_raw(mean=0.9663, std=0.0169) | scale_clamp(mean=0.9663, std=0.0169, min=0.9354, max=1.0159)
+  NIT frame=-1 scale=2: shift(mean=0.0103, std=0.0037, min=-0.0011, max=0.0265) | scale_raw(mean=0.9785, std=0.0153) | scale_clamp(mean=0.9785, std=0.0153, min=0.9434, max=1.0191)
+  NIT frame=1 scale=0: shift(mean=0.0897, std=0.0060, min=0.0780, max=0.1057) | scale_raw(mean=0.7589, std=0.0037) | scale_clamp(mean=0.7589, std=0.0037, min=0.7516, max=0.7689)
+  NIT frame=1 scale=1: shift(mean=0.0256, std=0.0051, min=0.0160, max=0.0398) | scale_raw(mean=0.9664, std=0.0169) | scale_clamp(mean=0.9664, std=0.0169, min=0.9342, max=1.0131)
+  NIT frame=1 scale=2: shift(mean=0.0103, std=0.0037, min=-0.0006, max=0.0262) | scale_raw(mean=0.9785, std=0.0150) | scale_clamp(mean=0.9785, std=0.0150, min=0.9461, max=1.0170)
+epoch   0 | lr 0.000100 |lr_p 0.000100 | batch    250 | examples/s:  28.6 | loss: 0.00574 | time elapsed: 00h02m03s | time left: 04h53m20s
+epoch   0 | lr 0.000100 |lr_p 0.000100 | batch    500 | examples/s:  28.6 | loss: -0.00429 | time elapsed: 00h03m56s | time left: 04h39m58s
+epoch   0 | lr 0.000100 |lr_p 0.000100 | batch    750 | examples/s:  28.4 | loss: -0.02135 | time elapsed: 00h05m50s | time left: 04h34m02s
+epoch   0 | lr 0.000100 |lr_p 0.000100 | batch   1000 | examples/s:  28.6 | loss: -0.02971 | time elapsed: 00h07m43s | time left: 04h30m12s
+Training
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch      0 | examples/s:  32.7 | loss: -0.04105 | time elapsed: 00h09m19s | time left: 04h30m34s
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch    250 | examples/s:  28.5 | loss: -0.05041 | time elapsed: 00h11m12s | time left: 04h27m11s
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch    500 | examples/s:  28.4 | loss: -0.06018 | time elapsed: 00h13m06s | time left: 04h24m18s
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch    750 | examples/s:  28.6 | loss: -0.07210 | time elapsed: 00h14m59s | time left: 04h21m44s
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch    801 | examples/s:  28.5 | loss: -0.07731 | time elapsed: 00h15m29s | time left: 04h22m59s
+epoch   1 | lr 0.000099 |lr_p 0.000099 | batch   1000 | examples/s:  28.6 | loss: -0.07613 | time elapsed: 00h17m00s | time left: 04h21m14s
+Training
+epoch   2 | lr 0.000098 |lr_p 0.000098 | batch      0 | examples/s:  32.3 | loss: -0.07733 | time elapsed: 00h18m36s | time left: 04h20m28s
+epoch   2 | lr 0.000098 |lr_p 0.000098 | batch    250 | examples/s:  28.6 | loss: -0.07581 | time elapsed: 00h20m29s | time left: 04h17m51s
+epoch   2 | lr 0.000098 |lr_p 0.000098 | batch    500 | examples/s:  28.5 | loss: -0.07841 | time elapsed: 00h22m22s | time left: 04h15m20s
+epoch   2 | lr 0.000098 |lr_p 0.000098 | batch    750 | examples/s:  28.5 | loss: -0.07556 | time elapsed: 00h24m15s | time left: 04h12m54s
+epoch   2 | lr 0.000098 |lr_p 0.000098 | batch   1000 | examples/s:  28.5 | loss: -0.07675 | time elapsed: 00h26m08s | time left: 04h10m35s
+Training
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch      0 | examples/s:  32.5 | loss: -0.07718 | time elapsed: 00h27m44s | time left: 04h09m44s
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch    250 | examples/s:  28.6 | loss: -0.07709 | time elapsed: 00h29m37s | time left: 04h07m26s
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch    403 | examples/s:  28.6 | loss: -0.07873 | time elapsed: 00h30m50s | time left: 04h06m27s
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch    500 | examples/s:  28.6 | loss: -0.07837 | time elapsed: 00h31m38s | time left: 04h06m10s
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch    750 | examples/s:  28.6 | loss: -0.07794 | time elapsed: 00h33m31s | time left: 04h03m54s
+epoch   3 | lr 0.000096 |lr_p 0.000096 | batch   1000 | examples/s:  28.6 | loss: -0.07840 | time elapsed: 00h35m24s | time left: 04h01m40s
+Training
+epoch   4 | lr 0.000094 |lr_p 0.000094 | batch      0 | examples/s:  33.2 | loss: -0.07913 | time elapsed: 00h37m00s | time left: 04h00m33s
+epoch   4 | lr 0.000094 |lr_p 0.000094 | batch    250 | examples/s:  28.5 | loss: -0.07738 | time elapsed: 00h38m53s | time left: 03h58m23s
+epoch   4 | lr 0.000094 |lr_p 0.000094 | batch    500 | examples/s:  28.5 | loss: -0.07924 | time elapsed: 00h40m46s | time left: 03h56m11s
+epoch   4 | lr 0.000094 |lr_p 0.000094 | batch    750 | examples/s:  28.6 | loss: -0.07824 | time elapsed: 00h42m39s | time left: 03h54m01s
+epoch   4 | lr 0.000094 |lr_p 0.000094 | batch   1000 | examples/s:  28.6 | loss: -0.07993 | time elapsed: 00h44m32s | time left: 03h51m53s
+Training
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch      0 | examples/s:  33.7 | loss: -0.07925 | time elapsed: 00h46m08s | time left: 03h50m40s
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch      5 | examples/s:  28.6 | loss: -0.08027 | time elapsed: 00h46m18s | time left: 03h51m16s
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch    250 | examples/s:  28.6 | loss: -0.07984 | time elapsed: 00h48m08s | time left: 03h49m09s
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch    500 | examples/s:  28.6 | loss: -0.08048 | time elapsed: 00h50m01s | time left: 03h47m01s
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch    750 | examples/s:  28.3 | loss: -0.07836 | time elapsed: 00h51m54s | time left: 03h44m54s
+epoch   5 | lr 0.000091 |lr_p 0.000092 | batch   1000 | examples/s:  28.6 | loss: -0.08091 | time elapsed: 00h53m47s | time left: 03h42m48s
+Training
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch      0 | examples/s:  33.5 | loss: -0.07979 | time elapsed: 00h55m23s | time left: 03h41m33s
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch    250 | examples/s:  28.5 | loss: -0.08059 | time elapsed: 00h57m16s | time left: 03h39m27s
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch    500 | examples/s:  28.6 | loss: -0.08059 | time elapsed: 00h59m09s | time left: 03h37m22s
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch    750 | examples/s:  28.6 | loss: -0.08015 | time elapsed: 01h01m01s | time left: 03h35m18s
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch    806 | examples/s:  28.6 | loss: -0.08123 | time elapsed: 01h01m32s | time left: 03h35m11s
+epoch   6 | lr 0.000089 |lr_p 0.000089 | batch   1000 | examples/s:  28.9 | loss: -0.07912 | time elapsed: 01h03m02s | time left: 03h33m41s
+Training
+epoch   7 | lr 0.000085 |lr_p 0.000086 | batch      0 | examples/s:  33.7 | loss: -0.07921 | time elapsed: 01h04m38s | time left: 03h32m24s
+epoch   7 | lr 0.000085 |lr_p 0.000086 | batch    250 | examples/s:  28.7 | loss: -0.08050 | time elapsed: 01h06m31s | time left: 03h30m19s
+epoch   7 | lr 0.000085 |lr_p 0.000086 | batch    500 | examples/s:  28.7 | loss: -0.07962 | time elapsed: 01h08m24s | time left: 03h28m15s
+epoch   7 | lr 0.000085 |lr_p 0.000086 | batch    750 | examples/s:  28.9 | loss: -0.08008 | time elapsed: 01h10m16s | time left: 03h26m12s
+epoch   7 | lr 0.000085 |lr_p 0.000086 | batch   1000 | examples/s:  28.6 | loss: -0.08073 | time elapsed: 01h12m09s | time left: 03h24m10s
+Training
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch      0 | examples/s:  33.1 | loss: -0.08020 | time elapsed: 01h13m45s | time left: 03h22m49s
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch    250 | examples/s:  28.3 | loss: -0.08120 | time elapsed: 01h15m38s | time left: 03h20m47s
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch    408 | examples/s:  28.6 | loss: -0.08189 | time elapsed: 01h16m51s | time left: 03h19m37s
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch    500 | examples/s:  27.9 | loss: -0.08083 | time elapsed: 01h17m38s | time left: 03h19m04s
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch    750 | examples/s:  28.6 | loss: -0.08192 | time elapsed: 01h19m30s | time left: 03h17m02s
+epoch   8 | lr 0.000082 |lr_p 0.000083 | batch   1000 | examples/s:  28.6 | loss: -0.08003 | time elapsed: 01h21m23s | time left: 03h15m00s
+Training
+epoch   9 | lr 0.000078 |lr_p 0.000079 | batch      0 | examples/s:  33.8 | loss: -0.08146 | time elapsed: 01h22m59s | time left: 03h13m39s
+epoch   9 | lr 0.000078 |lr_p 0.000079 | batch    250 | examples/s:  28.6 | loss: -0.08126 | time elapsed: 01h24m52s | time left: 03h11m38s
+epoch   9 | lr 0.000078 |lr_p 0.000079 | batch    500 | examples/s:  28.6 | loss: -0.08196 | time elapsed: 01h26m45s | time left: 03h09m37s
+epoch   9 | lr 0.000078 |lr_p 0.000079 | batch    750 | examples/s:  28.8 | loss: -0.07890 | time elapsed: 01h28m38s | time left: 03h07m36s
+epoch   9 | lr 0.000078 |lr_p 0.000079 | batch   1000 | examples/s:  28.6 | loss: -0.08047 | time elapsed: 01h30m30s | time left: 03h05m36s
+Training
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch      0 | examples/s:  33.4 | loss: -0.08014 | time elapsed: 01h32m05s | time left: 03h04m11s
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch     10 | examples/s:  28.8 | loss: -0.08149 | time elapsed: 01h32m17s | time left: 03h04m21s
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch    250 | examples/s:  28.7 | loss: -0.08072 | time elapsed: 01h34m06s | time left: 03h02m26s
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch    500 | examples/s:  28.6 | loss: -0.07876 | time elapsed: 01h35m58s | time left: 03h00m26s
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch    750 | examples/s:  28.7 | loss: -0.08114 | time elapsed: 01h37m51s | time left: 02h58m25s
+epoch  10 | lr 0.000073 |lr_p 0.000075 | batch   1000 | examples/s:  28.6 | loss: -0.08093 | time elapsed: 01h39m43s | time left: 02h56m25s
+Training
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch      0 | examples/s:  33.7 | loss: -0.08138 | time elapsed: 01h41m18s | time left: 02h54m58s
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch    250 | examples/s:  28.6 | loss: -0.08081 | time elapsed: 01h43m11s | time left: 02h52m59s
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch    500 | examples/s:  28.5 | loss: -0.08042 | time elapsed: 01h45m03s | time left: 02h51m00s
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch    750 | examples/s:  28.6 | loss: -0.08154 | time elapsed: 01h46m56s | time left: 02h49m01s
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch    811 | examples/s:  28.7 | loss: -0.08178 | time elapsed: 01h47m29s | time left: 02h48m40s
+epoch  11 | lr 0.000069 |lr_p 0.000071 | batch   1000 | examples/s:  28.6 | loss: -0.08113 | time elapsed: 01h48m56s | time left: 02h47m13s
+Training
+epoch  12 | lr 0.000064 |lr_p 0.000066 | batch      0 | examples/s:  33.5 | loss: -0.08286 | time elapsed: 01h50m32s | time left: 02h45m48s
+epoch  12 | lr 0.000064 |lr_p 0.000066 | batch    250 | examples/s:  28.8 | loss: -0.08236 | time elapsed: 01h52m25s | time left: 02h43m49s
+epoch  12 | lr 0.000064 |lr_p 0.000066 | batch    500 | examples/s:  28.6 | loss: -0.08193 | time elapsed: 01h54m17s | time left: 02h41m51s
+epoch  12 | lr 0.000064 |lr_p 0.000066 | batch    750 | examples/s:  28.7 | loss: -0.08245 | time elapsed: 01h56m10s | time left: 02h39m52s
+epoch  12 | lr 0.000064 |lr_p 0.000066 | batch   1000 | examples/s:  29.1 | loss: -0.08090 | time elapsed: 01h58m03s | time left: 02h37m53s
+Training
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch      0 | examples/s:  33.6 | loss: -0.08073 | time elapsed: 01h59m38s | time left: 02h36m27s
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch    250 | examples/s:  28.6 | loss: -0.08182 | time elapsed: 02h01m31s | time left: 02h34m29s
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch    413 | examples/s:  28.7 | loss: -0.08081 | time elapsed: 02h02m47s | time left: 02h33m15s
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch    500 | examples/s:  28.7 | loss: -0.08205 | time elapsed: 02h03m31s | time left: 02h32m40s
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch    750 | examples/s:  28.6 | loss: -0.08046 | time elapsed: 02h05m24s | time left: 02h30m42s
+epoch  13 | lr 0.000060 |lr_p 0.000062 | batch   1000 | examples/s:  28.7 | loss: -0.08106 | time elapsed: 02h07m17s | time left: 02h28m44s
+Training
+epoch  14 | lr 0.000055 |lr_p 0.000057 | batch      0 | examples/s:  33.7 | loss: -0.08145 | time elapsed: 02h08m53s | time left: 02h27m17s
+epoch  14 | lr 0.000055 |lr_p 0.000057 | batch    250 | examples/s:  28.6 | loss: -0.08044 | time elapsed: 02h10m45s | time left: 02h25m19s
+epoch  14 | lr 0.000055 |lr_p 0.000057 | batch    500 | examples/s:  28.6 | loss: -0.08026 | time elapsed: 02h12m37s | time left: 02h23m21s
+epoch  14 | lr 0.000055 |lr_p 0.000057 | batch    750 | examples/s:  28.6 | loss: -0.08021 | time elapsed: 02h14m30s | time left: 02h21m24s
+epoch  14 | lr 0.000055 |lr_p 0.000057 | batch   1000 | examples/s:  28.7 | loss: -0.08137 | time elapsed: 02h16m23s | time left: 02h19m26s
+Training
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch      0 | examples/s:  33.6 | loss: -0.08111 | time elapsed: 02h17m58s | time left: 02h17m58s
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch     15 | examples/s:  28.6 | loss: -0.08067 | time elapsed: 02h18m12s | time left: 02h17m58s
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch    250 | examples/s:  28.7 | loss: -0.08002 | time elapsed: 02h19m59s | time left: 02h16m08s
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch    500 | examples/s:  28.6 | loss: -0.08213 | time elapsed: 02h21m51s | time left: 02h14m11s
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch    750 | examples/s:  28.4 | loss: -0.07998 | time elapsed: 02h23m44s | time left: 02h12m13s
+epoch  15 | lr 0.000050 |lr_p 0.000053 | batch   1000 | examples/s:  28.5 | loss: -0.08167 | time elapsed: 02h25m36s | time left: 02h10m16s
+Training
+epoch  16 | lr 0.000045 |lr_p 0.000048 | batch      0 | examples/s:  33.6 | loss: -0.08107 | time elapsed: 02h27m11s | time left: 02h08m47s
+epoch  16 | lr 0.000045 |lr_p 0.000048 | batch    250 | examples/s:  28.6 | loss: -0.08162 | time elapsed: 02h29m03s | time left: 02h06m50s
+epoch  16 | lr 0.000045 |lr_p 0.000048 | batch    500 | examples/s:  28.7 | loss: -0.08257 | time elapsed: 02h30m56s | time left: 02h04m53s
+epoch  16 | lr 0.000045 |lr_p 0.000048 | batch    750 | examples/s:  28.5 | loss: -0.08174 | time elapsed: 02h32m49s | time left: 02h02m56s
+epoch  16 | lr 0.000045 |lr_p 0.000048 | batch    816 | examples/s:  28.9 | loss: -0.08114 | time elapsed: 02h33m24s | time left: 02h02m29s
+Training
+Training
+epoch  18 | lr 0.000036 |lr_p 0.000039 | batch    418 | examples/s:  28.6 | loss: -0.08012 | time elapsed: 02h47m41s | time left: 01h46m29s
+Training
+Training
+epoch  20 | lr 0.000027 |lr_p 0.000031 | batch     20 | examples/s:  28.6 | loss: -0.08267 | time elapsed: 03h01m58s | time left: 01h30m45s
+Training
+epoch  21 | lr 0.000023 |lr_p 0.000027 | batch    821 | examples/s:  28.5 | loss: -0.08200 | time elapsed: 03h16m11s | time left: 01h15m13s
+Training
+Training
+epoch  23 | lr 0.000016 |lr_p 0.000021 | batch    423 | examples/s:  28.6 | loss: -0.08123 | time elapsed: 03h30m28s | time left: 00h59m54s
+Training
+Training
+epoch  25 | lr 0.000011 |lr_p 0.000016 | batch     25 | examples/s:  28.7 | loss: -0.08183 | time elapsed: 03h44m44s | time left: 00h44m43s
+Training
+epoch  26 | lr 0.000009 |lr_p 0.000014 | batch    826 | examples/s:  28.7 | loss: -0.08214 | time elapsed: 03h58m56s | time left: 00h29m38s
+Training
+Training
+epoch  28 | lr 0.000006 |lr_p 0.000011 | batch    428 | examples/s:  28.6 | loss: -0.08212 | time elapsed: 04h13m13s | time left: 00h14m40s
+Training

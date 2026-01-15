@@ -1,0 +1,9 @@
+
+
+# 加速
+source /etc/network_turbo
+
+训练：
+conda activate light_mamba
+
+python train.py --data_path /home/light_mamba_0613/data/SyntheticColon_I --model_name endo_all_test_pose --png --split endo --dataset endo --height 480 --width 480 --num_epochs 30 --batch_size 12 --lr 0.0001 5e-6 31 0.0001 1e-5 31 --model lite-mono --use_nit
