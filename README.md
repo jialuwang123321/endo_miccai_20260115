@@ -1,10 +1,9 @@
-# MMIC-EndoDepth
 
-## MMIC-EndoDepth: Self-Supervised Endoscopic Depth Estimation with Multi-Mechanism Illumination Correction
+# MMIC-EndoDepth: Self-Supervised Endoscopic Depth Estimation with Multi-Mechanism Illumination Correction
 
 **MICCAI 2026**
 
-**Authors:** Ziang Xu*, Jialu Wang*, and Bing Wang
+**Authors:** Ziang Xu\*, Jialu Wang\*, and Bing Wang
 
 - The Chinese University of Hong Kong
 - University of Oxford
@@ -93,8 +92,7 @@ Rather than directly combining corrected images, our method performs expert fusi
 The corrected image is formulated as:
 
 $$
-\hat{I}_t(u)=\operatorname{clamp}
-\left(I_{t'}^{\mathrm{warp}}(u)C(u)+B(u),0,1\right)
+\hat{I}_t(u)=\operatorname{clamp}\left(I_{t'}^{\mathrm{warp}}(u)C(u)+B(u),0,1\right)
 $$
 
 where:
@@ -281,7 +279,7 @@ Replace the dataset path with your local dataset directory.
 
 Please refer to `options.py` and the training scripts for the available configuration arguments.
 
-### Training Configuration
+### 6.1 Training Configuration
 
 | Parameter | Value |
 |---|---|
@@ -357,8 +355,6 @@ Please refer to the repository's licensing information, where available.
 
 This project is intended for research purposes.
 
----
+## 12. Code Implementation
 
-## Code Implementation Statement
-
-The code implementation of the proposed MMIC-EndoDepth framework was independently developed and completed by **Jialu Wang**.
+All code implementing the proposed MMIC-EndoDepth method was independently written, developed, and completed by **Jialu Wang**.
