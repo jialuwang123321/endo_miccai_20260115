@@ -6,15 +6,13 @@
 
 **Authors:** Ziang Xu*, Jialu Wang*, and Bing Wang
 
-The Chinese University of Hong Kong  
-University of Oxford  
-The Hong Kong Polytechnic University
+- The Chinese University of Hong Kong
+- University of Oxford
+- The Hong Kong Polytechnic University
 
 \* Equal contribution.
 
 **Paper:** [MICCAI 2026 Official Publication](https://papers.miccai.org/miccai-2026/0663-Paper3564.html)
-
-**Code Implementation:** The implementation of the proposed MMIC-EndoDepth framework in this repository was independently developed by **Jialu Wang**.
 
 ## 1. Introduction
 
@@ -22,9 +20,11 @@ This repository provides the implementation of our MICCAI 2026 paper, **MMIC-End
 
 Accurate and robust monocular depth estimation is essential for surgical navigation, 3D reconstruction, and augmented reality applications. However, dynamic illumination, specular reflections, and interreflections in endoscopic scenes severely violate the brightness constancy assumption underlying conventional self-supervised depth estimation methods.
 
-To address this challenge, we propose **MMIC-EndoDepth**, a self-supervised framework centered on Multi-Mechanism Illumination Correction.
+To address this fundamental challenge, we propose **MMIC-EndoDepth**, a novel self-supervised framework centered on Multi-Mechanism Illumination Correction.
 
 Our approach explicitly decomposes complex photometric distortions into three physically grounded components and employs a spatially adaptive Mixture-of-Experts (MoE) architecture to dynamically select and combine appropriate correction strategies.
+
+Extensive experiments on SimCol and C3VD demonstrate superior depth estimation accuracy, robustness to illumination variations, and strong cross-dataset generalization.
 
 ## 2. Main Contributions
 
@@ -34,17 +34,17 @@ Our approach explicitly decomposes complex photometric distortions into three ph
 
 - **Physically Guided Depth Estimation:** A depth-aware correction mechanism that incorporates the relationship between camera-to-tissue distance and illumination intensity.
 
-- **Stable Self-Supervised Learning:** Entropy regularization, load-balancing constraints, and a warmup strategy to encourage effective expert utilization.
+- **Stable Self-Supervised Learning:** Entropy regularization, load-balancing constraints, and a warmup strategy to encourage effective expert utilization and prevent expert collapse.
 
 - **Zero Additional Inference Overhead:** The illumination correction module is used exclusively during training. Only the depth estimation network is required during inference.
 
-- **Strong Cross-Dataset Generalization:** Extensive experiments on SimCol and unseen C3VD demonstrate improved depth estimation accuracy and robustness.
+- **Strong Cross-Dataset Generalization:** Extensive experiments on SimCol and unseen C3VD demonstrate improved depth estimation accuracy and robustness compared with existing self-supervised approaches.
 
 ## 3. Methodology
 
 ### 3.1 Self-Supervised Depth and Pose Estimation
 
-The framework consists of three major components:
+The proposed framework consists of three major components:
 
 - Depth estimation network
 - Camera pose estimation network
@@ -54,29 +54,35 @@ During training, adjacent video frames are used for geometric view reconstructio
 
 The IAPC module corrects illumination-induced appearance discrepancies before computing the photometric reconstruction loss, providing more reliable supervision for depth and pose estimation.
 
-During inference, only the depth estimation network is retained.
+During inference, only the depth estimation network is retained, enabling efficient monocular depth prediction without additional computational overhead from illumination correction.
 
 ### 3.2 Illumination-Aware Photometric Correction (IAPC)
 
-The IAPC module consists of three complementary illumination correction experts.
+The IAPC module consists of three complementary illumination correction experts operating at multiple pyramid scales.
 
 #### Pixel Expert
 
-Models localized, high-frequency photometric distortions, particularly specular highlights and rapidly varying reflections.
+The Pixel Expert models localized, high-frequency photometric distortions, particularly specular highlights and rapidly varying reflections.
 
-A convolutional network predicts pixel-wise affine illumination correction parameters.
+A convolutional network predicts pixel-wise affine illumination correction parameters, allowing fine-grained compensation for spatially varying photometric inconsistencies.
 
 #### Patch Expert
 
-Models spatially smooth illumination variations, including exposure changes and low-frequency shadows.
+The Patch Expert models spatially smooth illumination variations, including exposure changes and low-frequency shadows.
 
-Average pooling and upsampling are employed to enforce spatial consistency within local regions.
+Average pooling and upsampling are employed to enforce spatial consistency within local regions, reducing noisy and unstable pixel-wise corrections.
+
+The base patch size is set to 8 and adjusted according to the corresponding pyramid scale.
 
 #### Depth-bin Expert
 
-Models distance-dependent illumination variations using predicted depth as a physical cue.
+The Depth-bin Expert models distance-dependent illumination variations using predicted depth as a physical cue.
+
+In endoscopic scenes, regions closer to the camera tend to receive stronger illumination, while distant regions tend to appear darker.
 
 Learnable depth-bin centers and soft assignments enable continuous illumination correction across different depth regions.
+
+By default, three depth bins are employed to represent near, intermediate, and far regions. Image-dependent affine correction templates are dynamically generated and combined according to the predicted depth of each pixel.
 
 #### Spatially Adaptive Expert Fusion
 
@@ -93,9 +99,10 @@ $$
 
 where:
 
-- $I_{t'}^{\mathrm{warp}}$ denotes the geometrically reconstructed source image.
+- $I_{t'}^{\mathrm{warp}}(u)$ denotes the geometrically reconstructed source image.
 - $C(u)$ denotes the spatially adaptive illumination scaling parameter.
 - $B(u)$ denotes the spatially adaptive illumination shifting parameter.
+- $u$ denotes the pixel coordinates.
 
 The final correction parameters are obtained through weighted expert fusion:
 
@@ -113,6 +120,8 @@ $$
 g_j(u)\geq 0,\qquad \sum_{j=1}^{3}g_j(u)=1
 $$
 
+This design allows the model to adaptively select and combine appropriate illumination correction mechanisms according to local image characteristics.
+
 ### 3.3 Training Strategy
 
 The entire framework is jointly optimized using:
@@ -123,23 +132,43 @@ The entire framework is jointly optimized using:
 - Expert entropy regularization
 - Expert load-balancing regularization
 
+The entropy regularizer encourages effective exploration of different experts, while the load-balancing regularizer promotes balanced expert utilization.
+
 A linear warmup strategy is employed for the MoE auxiliary loss to improve training stability and prevent expert collapse.
 
 ## 4. Experimental Results
 
 ### 4.1 Depth Estimation
 
-Quantitative comparison with representative state-of-the-art methods.
+Quantitative comparison with representative state-of-the-art methods on SimCol and unseen C3VD.
 
 | Dataset | Method | Abs Rel ↓ | Sq Rel ↓ | RMSE ↓ | RMSE log ↓ |
 |---|---|---:|---:|---:|---:|
 | SimCol I/II | Monodepth2 | 0.133 | 0.169 | 0.614 | 0.171 |
 | SimCol I/II | Lite-Mono | 0.115 | 0.142 | 0.557 | 0.152 |
+| SimCol I/II | MonoDiffusion | 0.118 | 0.145 | 0.565 | 0.155 |
+| SimCol I/II | Depth Pro | 0.142 | 0.182 | 0.640 | 0.185 |
+| SimCol I/II | Depth Anything V2 | 0.135 | 0.172 | 0.627 | 0.173 |
+| SimCol I/II | Endo-SFMLearner | 0.125 | 0.158 | 0.590 | 0.165 |
 | SimCol I/II | AF-SFMLearner | 0.116 | 0.143 | 0.561 | 0.153 |
 | SimCol I/II | EndoDAC | 0.095 | 0.105 | 0.514 | 0.125 |
 | SimCol I/II | **MMIC-EndoDepth (Ours)** | **0.086** | **0.088** | **0.389** | **0.103** |
+| SimCol III | Monodepth2 | 0.119 | 0.137 | 0.533 | 0.151 |
+| SimCol III | Lite-Mono | 0.107 | 0.120 | 0.507 | 0.134 |
+| SimCol III | MonoDiffusion | 0.111 | 0.129 | 0.513 | 0.139 |
+| SimCol III | Depth Pro | 0.132 | 0.154 | 0.545 | 0.165 |
+| SimCol III | Depth Anything V2 | 0.130 | 0.151 | 0.539 | 0.162 |
+| SimCol III | Endo-SFMLearner | 0.113 | 0.126 | 0.520 | 0.141 |
+| SimCol III | AF-SFMLearner | 0.099 | 0.094 | 0.504 | 0.128 |
 | SimCol III | EndoDAC | 0.082 | 0.075 | 0.489 | 0.107 |
 | SimCol III | **MMIC-EndoDepth (Ours)** | **0.057** | **0.028** | **0.366** | **0.086** |
+| C3VD | Monodepth2 | 0.377 | 4.195 | 13.640 | 0.446 |
+| C3VD | Lite-Mono | 0.299 | 3.572 | 9.845 | 0.327 |
+| C3VD | MonoDiffusion | 0.315 | 3.685 | 9.992 | 0.338 |
+| C3VD | Depth Pro | 0.379 | 4.217 | 13.006 | 0.429 |
+| C3VD | Depth Anything V2 | 0.360 | 3.951 | 12.418 | 0.421 |
+| C3VD | Endo-SFMLearner | 0.275 | 3.089 | 8.549 | 0.295 |
+| C3VD | AF-SFMLearner | 0.241 | 2.830 | 8.278 | 0.271 |
 | C3VD | EndoDAC | 0.207 | 2.472 | 7.385 | 0.247 |
 | C3VD | **MMIC-EndoDepth (Ours)** | **0.101** | **1.877** | **5.931** | **0.117** |
 
@@ -150,9 +179,22 @@ Compared with EndoDAC, MMIC-EndoDepth achieves approximately:
 - **19.7% RMSE reduction** on the unseen C3VD dataset.
 - **51.2% Abs Rel reduction** on the unseen C3VD dataset.
 
-RMSE is reported in centimeters for SimCol and millimeters for C3VD. Relative improvements are calculated from the reported table values.
+RMSE is reported in centimeters for SimCol and millimeters for C3VD. Relative improvements are calculated from the quantitative results reported in Table 1 of the paper.
 
-### 4.2 Pose Estimation
+### 4.2 Depth Estimation Accuracy
+
+| Dataset | Method | δ < 1.25 ↑ | δ < 1.25² ↑ | δ < 1.25³ ↑ |
+|---|---|---:|---:|---:|
+| SimCol I/II | EndoDAC | 0.935 | 0.982 | 0.990 |
+| SimCol I/II | **MMIC-EndoDepth (Ours)** | **0.960** | **0.989** | **0.995** |
+| SimCol III | EndoDAC | 0.942 | 0.980 | 0.991 |
+| SimCol III | **MMIC-EndoDepth (Ours)** | **0.967** | **0.988** | **0.998** |
+| C3VD | EndoDAC | 0.655 | 0.873 | 0.940 |
+| C3VD | **MMIC-EndoDepth (Ours)** | **0.701** | **0.915** | **0.979** |
+
+### 4.3 Pose Estimation
+
+Quantitative pose estimation results evaluated using Absolute Trajectory Error (ATE).
 
 | Method | SyntheticColon III (O1) ATE ↓ | C3VD Sigmoid_t1_a ATE ↓ |
 |---|---:|---:|
@@ -161,22 +203,24 @@ RMSE is reported in centimeters for SimCol and millimeters for C3VD. Relative im
 | EndoDAC | 0.3218 | 0.2014 |
 | **MMIC-EndoDepth (Ours)** | **0.2975** | **0.1901** |
 
-### 4.3 Ablation Study
+### 4.4 Ablation Study
 
-The following results demonstrate the effectiveness and complementarity of the three illumination correction experts.
+The following results demonstrate the effectiveness and complementarity of the three illumination correction experts on the SimCol SyntheticColon I/II split.
 
-| Pixel Expert | Patch Expert | Depth-bin Expert | Abs Rel ↓ | Sq Rel ↓ | RMSE ↓ |
-|:---:|:---:|:---:|---:|---:|---:|
-| - | - | - | 0.115 | 0.142 | 0.557 |
-| ✓ | - | - | 0.101 | 0.125 | 0.455 |
-| - | ✓ | - | 0.099 | 0.119 | 0.431 |
-| - | - | ✓ | 0.108 | 0.131 | 0.474 |
-| ✓ | ✓ | - | 0.093 | 0.105 | 0.418 |
-| - | ✓ | ✓ | 0.098 | 0.107 | 0.425 |
-| ✓ | - | ✓ | 0.099 | 0.118 | 0.439 |
-| ✓ | ✓ | ✓ | **0.086** | **0.088** | **0.389** |
+| Pixel Expert | Patch Expert | Depth-bin Expert | Abs Rel ↓ | Sq Rel ↓ | RMSE ↓ | RMSE log ↓ |
+|:---:|:---:|:---:|---:|---:|---:|---:|
+| - | - | - | 0.115 | 0.142 | 0.557 | 0.152 |
+| ✓ | - | - | 0.101 | 0.125 | 0.455 | 0.137 |
+| - | ✓ | - | 0.099 | 0.119 | 0.431 | 0.130 |
+| - | - | ✓ | 0.108 | 0.131 | 0.474 | 0.139 |
+| ✓ | ✓ | - | 0.093 | 0.105 | 0.418 | 0.117 |
+| - | ✓ | ✓ | 0.098 | 0.107 | 0.425 | 0.122 |
+| ✓ | - | ✓ | 0.099 | 0.118 | 0.439 | 0.132 |
+| ✓ | ✓ | ✓ | **0.086** | **0.088** | **0.389** | **0.103** |
 
 The complete framework achieves approximately **30.2% RMSE reduction** compared with the baseline without illumination correction.
+
+These results demonstrate that the three experts provide complementary capabilities for addressing different types of photometric distortions in endoscopic scenes.
 
 ## 5. Getting Started
 
@@ -191,20 +235,20 @@ cd endo_miccai_20260115
 
 The framework is implemented using PyTorch and was trained on NVIDIA A100 GPUs.
 
-Please configure a CUDA-compatible PyTorch environment and install the dependencies required by the training scripts.
+Please configure a CUDA-compatible PyTorch environment and install the dependencies required by the training and evaluation scripts.
 
 ### 5.3 Dataset Preparation
 
 We conduct experiments on two publicly available endoscopic datasets.
 
-**SimCol**
+#### SimCol
 
-- 33 synthetic colon scenes.
-- 37,833 RGB frames with corresponding depth maps and camera poses.
+- 33 synthetic colon scenes rendered from real CT scans.
+- 37,833 RGB frames with corresponding ground-truth depth maps and camera poses.
 - SyntheticColon I and II are used for training, validation, and in-domain testing.
 - SyntheticColon III is reserved for held-out evaluation.
 
-**C3VD**
+#### C3VD
 
 - 22 colonoscopy phantom video sequences.
 - 10,015 frames with corresponding reference depth maps.
@@ -235,15 +279,19 @@ python train.py \
 
 Replace the dataset path with your local dataset directory.
 
+Please refer to `options.py` and the training scripts for the available configuration arguments.
+
 ### Training Configuration
 
 | Parameter | Value |
 |---|---|
 | Framework | PyTorch |
+| Training Hardware | NVIDIA A100 |
 | Optimizer | AdamW |
 | Weight Decay | 1e-4 |
 | Training Epochs | 30 |
 | Batch Size | 12 |
+| Number of Pyramid Scales | 4 |
 | Number of Experts | 3 |
 | Number of Depth Bins | 3 |
 | Base Patch Size | 8 |
@@ -255,9 +303,11 @@ Replace the dataset path with your local dataset directory.
 
 During inference, MMIC-EndoDepth requires only the trained depth estimation network.
 
-The IAPC module, expert networks, and gating mechanism are not required, introducing no additional inference overhead.
+The IAPC module, expert networks, and gating mechanism are exclusively employed during training and are not required during inference.
 
-The following scripts are provided for inference and evaluation:
+Consequently, the proposed illumination correction strategy introduces no additional computational overhead to the depth estimation network during inference.
+
+The following scripts are used for inference and evaluation:
 
 - `test_simple.py`: Monocular depth inference.
 - `evaluate_depth.py`: Quantitative depth evaluation.
@@ -283,15 +333,7 @@ endo_miccai_20260115/
 └── README.md
 ```
 
-## 9. Code Implementation and Contribution
-
-The implementation of the proposed MMIC-EndoDepth framework presented in this repository was independently developed by **Jialu Wang**.
-
-The implementation includes the proposed multi-mechanism illumination correction module, the spatially adaptive mixture-of-experts architecture, and their integration into the self-supervised depth estimation framework.
-
-This statement specifically acknowledges the independent code implementation of the proposed method and does not alter the authorship or equal-contribution designation of the published paper. Third-party components remain attributed to their respective authors.
-
-## 10. Citation
+## 9. Citation
 
 If you find our work useful in your research, please cite our MICCAI 2026 paper:
 
@@ -305,12 +347,18 @@ If you find our work useful in your research, please cite our MICCAI 2026 paper:
 }
 ```
 
-## 11. Acknowledgements
+## 10. Acknowledgements
 
 We acknowledge the authors of Lite-Mono, Monodepth2, SimCol, and C3VD for their valuable contributions to the research community.
 
-## 12. License
+## 11. License
 
-Please refer to the license file in this repository for licensing information.
+Please refer to the repository's licensing information, where available.
 
 This project is intended for research purposes.
+
+---
+
+## Code Implementation Statement
+
+The code implementation of the proposed MMIC-EndoDepth framework was independently developed and completed by **Jialu Wang**.
